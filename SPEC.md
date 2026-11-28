@@ -65,9 +65,9 @@ Single source of truth. Components import from here; never hard-code these value
 
 ```ts
 export const SITE = {
-  name: '[Your name]',            // TODO: replace
+  name: '[Jessie]',            // TODO: replace
   description: '[One sentence about the blog]',
-  email: '[you@example.com]',     // TODO: replace
+  email: '[jessie.li6326@gmail.com]',     // TODO: replace
   github: 'https://github.com/[username]', // TODO: replace
   recentCount: 3,
 };
