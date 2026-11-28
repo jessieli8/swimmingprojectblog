@@ -1,0 +1,57 @@
+---
+import { SITE } from '../site';
+
+const base = import.meta.env.BASE_URL;
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const homePath = `${base}`.replace(/\/+$/, '') || '/';
+const aboutPath = `${base}about`;
+
+const isHome = pathname === homePath;
+const isAbout = pathname === aboutPath;
+---
+
+<header class="site-header">
+  <a class="site-name" href={base} aria-label={`${SITE.name} home`}>{SITE.name}</a>
+  <nav aria-label="Primary navigation">
+    <a href={base} aria-current={isHome ? 'page' : undefined}>Home</a>
+    <a href={aboutPath} aria-current={isAbout ? 'page' : undefined}>About</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    width: min(calc(100% - (var(--space-side) * 2)), var(--container-home));
+    min-height: 72px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+    border-bottom: var(--border);
+  }
+
+  .site-name {
+    font-size: var(--type-lg);
+    font-weight: 700;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  nav a[aria-current='page'] {
+    text-decoration-thickness: 3px;
+  }
+
+  @media (max-width: 360px) {
+    .site-header {
+      gap: var(--space-12);
+    }
+
+    nav {
+      gap: var(--space-12);
+    }
+  }
+</style>
