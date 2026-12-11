@@ -1,0 +1,43 @@
+---
+import { SITE } from '../site';
+---
+
+<footer class="site-footer">
+  <p>Built by me, written by me.</p>
+  <nav aria-label="Social links">
+    <a href={`mailto:${SITE.email}`}>Email</a>
+    <a href={SITE.github}>GitHub</a>
+  </nav>
+</footer>
+
+<style>
+  .site-footer {
+    width: min(calc(100% - (var(--space-side) * 2)), var(--container-home));
+    min-height: 96px;
+    margin: var(--space-48) auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+    border-top: var(--border);
+  }
+
+  nav {
+    display: flex;
+    gap: var(--space-24);
+  }
+
+  @media (max-width: 360px) {
+    .site-footer {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-12);
+      padding-block: var(--space-24);
+    }
+
+    nav {
+      gap: var(--space-12);
+    }
+  }
+</style>
