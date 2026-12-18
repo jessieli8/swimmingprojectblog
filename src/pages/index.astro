@@ -20,6 +20,10 @@ const recentPosts = getRecentPosts(posts);
       <div class="intro-copy">
         <h1 id="home-title">Hi, I'm Jessie. I build small projects and write down what I learn along the way.</h1>
         <p>This is my notebook: project write-ups, research notes, and the occasional "what I learned this week."</p>
+        <div class="actions">
+          <a class="button primary" href={`mailto:${SITE.email}`}>Email me</a>
+          <a class="button secondary" href={SITE.github} target="_blank" rel="noopener noreferrer">See my GitHub</a>
+        </div>
       </div>
     </section>
 
@@ -81,6 +85,35 @@ const recentPosts = getRecentPosts(posts);
     margin: 16px 0 0;
     color: var(--muted);
     font-size: var(--type-lg);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--navy);
+    border-radius: var(--radius-pill);
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  .primary {
+    background: var(--navy);
+    color: var(--yellow);
+  }
+
+  .secondary {
+    background: transparent;
+    color: var(--navy);
   }
 
   .section-heading {
