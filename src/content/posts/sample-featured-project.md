@@ -6,7 +6,7 @@ category: Project
 cover: ../../assets/placeholder/cover-project.svg
 coverAlt: "Blue abstract project cover with layered white waves"
 featured: true
-repo: "https://github.com/example/habit-tracker"
+repo: "https://github.com/jessieli8/swim-performance-prediction"
 ---
 
 I wanted a simple way to track daily habits without another app asking for my email. So I built one over a weekend.

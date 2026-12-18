@@ -34,6 +34,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
     <h3>{post.data.title}</h3>
     <time datetime={post.data.date.toISOString().slice(0, 10)}>{formattedDate}</time>
     <p>{post.data.summary}</p>
+    <span class="continue-reading">Continue reading &rarr;</span>
   </div>
 </a>
 
@@ -84,6 +85,16 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
 
   p {
     margin: 0;
+  }
+
+  .continue-reading {
+    color: var(--yellow);
+    font-weight: 700;
+  }
+
+  .featured-post:hover .continue-reading {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   @media (max-width: 640px) {

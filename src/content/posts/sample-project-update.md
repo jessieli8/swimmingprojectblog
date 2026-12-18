@@ -1,7 +1,7 @@
 ---
-title: "[SAMPLE] Small project update: from a tiny prototype to a very real backlog of ideas"
-date: 2026-11-01
-summary: "A quick check-in on what I shipped, what broke, and what I am building next."
+title: "Small project update: from a tiny prototype to a very real backlog of ideas"
+date: 2026-12-18
+summary: "A quick check-in on how I built this website using wireframing, prompting, and Astro."
 category: Project
 cover: ../../assets/placeholder/cover-project.svg
 coverAlt: "Blue abstract project cover with layered white waves"
