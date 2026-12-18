@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site';
+
+const homePath = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title={`Page not found — ${SITE.name}`} description="The page you're looking for could not be found.">
+  <div class="not-found">
+    <h1>That page wandered off.</h1>
+    <p>Let's get you back to the notebook.</p>
+    <a class="button" href={homePath}>Back to home</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    width: min(calc(100% - (var(--gutter) * 2)), var(--reading));
+    margin-inline: auto;
+    padding-top: 64px;
+  }
+
+  h1 {
+    width: fit-content;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--yellow);
+    padding: 20px 28px;
+    font-size: var(--type-h1);
+  }
+
+  .button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    background: var(--navy);
+    color: var(--yellow);
+    padding: 12px 24px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: var(--type-mobile-h1);
+    }
+  }
+</style>

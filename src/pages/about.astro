@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import profile from '../assets/profile.svg';
+import { SITE } from '../site';
+---
+
+<BaseLayout title={`About — ${SITE.name}`} description={`Learn more about ${SITE.name} and this blog.`}>
+  <article class="reading">
+    <Image class="profile" src={profile} alt="Portrait placeholder" width={160} height={160} />
+    <h1>Hi, I'm Jessie.</h1>
+    <div class="prose">
+      <p>[A short story about what you're curious about and what you're working on right now.]</p>
+      <h2>What this blog is for</h2>
+      <p>[Why you document projects, research, and learning notes.]</p>
+      <h2>Say hi or see what I'm building</h2>
+    </div>
+    <div class="actions">
+      <a class="button primary" href={`mailto:${SITE.email}`}>Email me</a>
+      <a class="button secondary" href={SITE.github}>See my GitHub</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .reading {
+    width: min(calc(100% - (var(--gutter) * 2)), var(--reading));
+    margin-inline: auto;
+    padding-top: 64px;
+  }
+
+  .profile {
+    width: var(--profile-about);
+    height: var(--profile-about);
+    border-radius: 50%;
+  }
+
+  h1 {
+    width: fit-content;
+    margin: 24px 0 16px;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--yellow);
+    padding: 20px 28px;
+    font-size: var(--type-h1-post);
+    line-height: 1.2;
+  }
+
+  .prose p {
+    margin: 20px 0;
+    font-size: var(--type-lg);
+    line-height: var(--line-height-post);
+  }
+
+  .prose h2 {
+    width: fit-content;
+    margin: 48px 0 8px;
+    border-radius: var(--radius-sm);
+    background: var(--navy);
+    color: var(--yellow);
+    padding: 6px 18px;
+    font-size: var(--type-xl);
+    line-height: 1.2;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--navy);
+    border-radius: var(--radius-pill);
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  .primary {
+    background: var(--navy);
+    color: var(--yellow);
+  }
+
+  .secondary {
+    background: transparent;
+    color: var(--navy);
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: var(--type-mobile-h1);
+    }
+  }
+</style>

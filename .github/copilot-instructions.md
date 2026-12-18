@@ -6,3 +6,4 @@ This is a static Astro blog. Read SPEC.md before making changes.
 - Keep components small. No client-side JS unless required.
 - Do not add features listed under "Out of scope" in SPEC.md.
 - Casual, friendly microcopy. Accessible, semantic HTML.
+- For all visual styling follow DESIGN.md and use only variables from src/styles/tokens.css.

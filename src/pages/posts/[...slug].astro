@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryTag from '../../components/CategoryTag.astro';
+import { getVisiblePosts } from '../../lib/posts';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return getVisiblePosts(posts).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const base = import.meta.env.BASE_URL;
+const homePath = base;
+const formattedDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+}).format(post.data.date);
+const ogImage = post.data.cover?.src;
+---
+
+<BaseLayout
+  title={`${post.data.title} — ${SITE.name}`}
+  description={post.data.summary}
+  ogImage={ogImage}
+>
+  <article class="reading">
+    <a class="back-link" href={homePath}>← Back to home</a>
+
+    <div class="category">
+      <CategoryTag category={post.data.category} variant="page" />
+    </div>
+
+    <h1>{post.data.title}</h1>
+
+    <div class="meta">
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{formattedDate}</time>
+      {post.data.repo && (
+        <a class="repo-button" href={post.data.repo}>View repo on GitHub</a>
+      )}
+    </div>
+
+    {post.data.cover && (
+      <Image
+        class="cover"
+        src={post.data.cover}
+        alt={post.data.coverAlt ?? ''}
+        widths={[720, 1080, 1440]}
+        sizes="(max-width: 784px) calc(100vw - 64px), 720px"
+      />
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <a class="back-link end-link" href={homePath}>← Back to home</a>
+  </article>
+</BaseLayout>
+
+<style>
+  .reading {
+    width: min(calc(100% - (var(--gutter) * 2)), var(--reading));
+    margin-inline: auto;
+    padding-top: 32px;
+  }
+
+  .back-link {
+    color: var(--navy);
+  }
+
+  .category {
+    margin-top: 32px;
+  }
+
+  h1 {
+    width: fit-content;
+    margin: 16px 0 12px;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--yellow);
+    padding: 20px 28px;
+    font-size: var(--type-h1-post);
+    line-height: 1.2;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  time {
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .repo-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--navy);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--navy);
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 32px;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+
+  .prose {
+    font-size: 21px;
+    line-height: var(--line-height-post);
+  }
+
+  .prose :global(p) {
+    margin: 20px 0;
+  }
+
+  .prose :global(h2) {
+    width: fit-content;
+    margin: 48px 0 8px;
+    border-radius: var(--radius-sm);
+    background: var(--navy);
+    color: var(--yellow);
+    padding: 6px 18px;
+    font-size: var(--type-xl);
+    line-height: 1.2;
+  }
+
+  .prose :global(h3) {
+    margin: 36px 0 8px;
+  }
+
+  .prose :global(figure) {
+    margin: 36px 0;
+  }
+
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .prose :global(figcaption) {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .prose :global(pre) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .end-link {
+    display: inline-block;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: var(--type-mobile-h1);
+      padding: 18px 20px;
+    }
+
+    .prose {
+      font-size: 19px;
+    }
+  }
+</style>

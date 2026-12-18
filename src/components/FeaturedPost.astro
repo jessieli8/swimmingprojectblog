@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import type { PostEntry } from '../lib/posts';
+import CategoryTag from './CategoryTag.astro';
+
+interface Props {
+  post: PostEntry;
+}
+
+const { post } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const href = `${base.replace(/\/$/, '')}/posts/${post.id}/`;
+const formattedDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+}).format(post.data.date);
+---
+
+<a class="featured-post" href={href}>
+  {post.data.cover && (
+    <Image
+      class="cover"
+      src={post.data.cover}
+      alt={post.data.coverAlt ?? ''}
+      widths={[280, 560, 840]}
+      sizes="(max-width: 640px) calc(100vw - 64px), 488px"
+    />
+  )}
+
+  <div class="copy">
+    <CategoryTag category={post.data.category} />
+    <h3>{post.data.title}</h3>
+    <time datetime={post.data.date.toISOString().slice(0, 10)}>{formattedDate}</time>
+    <p>{post.data.summary}</p>
+  </div>
+</a>
+
+<style>
+  .featured-post {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 32px;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: #fff;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+  }
+
+  .featured-post:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+
+  .copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--yellow);
+    font-family: var(--font-head);
+    font-size: 34px;
+    line-height: 1.25;
+  }
+
+  time {
+    color: var(--sky);
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .featured-post {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    h3 {
+      font-size: 26px;
+    }
+  }
+</style>

@@ -11,38 +11,64 @@ const isAbout = pathname === aboutPath;
 ---
 
 <header class="site-header">
-  <a class="site-name" href={base} aria-label={`${SITE.name} home`}>{SITE.name}</a>
-  <nav aria-label="Primary navigation">
-    <a href={base} aria-current={isHome ? 'page' : undefined}>Home</a>
-    <a href={aboutPath} aria-current={isAbout ? 'page' : undefined}>About</a>
-  </nav>
+  <div class="header-inner">
+    <a class="site-name" href={base} aria-label={`${SITE.name} home`}>{SITE.name}</a>
+    <nav aria-label="Primary navigation">
+      <a href={base} aria-current={isHome ? 'page' : undefined}>Home</a>
+      <a href={aboutPath} aria-current={isAbout ? 'page' : undefined}>About</a>
+    </nav>
+  </div>
 </header>
 
 <style>
   .site-header {
-    width: min(calc(100% - (var(--space-side) * 2)), var(--container-home));
-    min-height: 72px;
-    margin: 0 auto;
+    width: 100%;
+    background: var(--navy);
+  }
+
+  .header-inner {
+    width: min(calc(100% - (var(--gutter) * 2)), var(--container-home));
+    min-height: var(--nav-height);
+    margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-24);
-    border-bottom: var(--border);
   }
 
   .site-name {
-    font-size: var(--type-lg);
+    color: var(--yellow);
+    font-size: 26px;
     font-weight: 700;
+    text-decoration: none;
   }
 
   nav {
     display: flex;
     align-items: center;
-    gap: var(--space-24);
+    gap: 8px;
+  }
+
+  nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    color: #fff;
+    padding: 10px 18px;
+    font-size: 19px;
+    text-decoration: none;
   }
 
   nav a[aria-current='page'] {
-    text-decoration-thickness: 3px;
+    background: var(--yellow);
+    color: var(--navy-deep);
+    font-weight: 700;
+  }
+
+  nav a:focus-visible,
+  .site-name:focus-visible {
+    outline-color: var(--yellow);
   }
 
   @media (max-width: 360px) {

@@ -7,10 +7,11 @@
 }
 
 html {
-  color: var(--color-text);
-  background: var(--color-background);
-  font-family: var(--font-sans);
-  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-body);
+  font-size: var(--type-base);
+  line-height: var(--line-height);
 }
 
 body {
@@ -30,8 +31,8 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--color-text);
-  outline-offset: 4px;
+  outline: 3px solid var(--navy-deep);
+  outline-offset: 3px;
 }
 
 button,

@@ -1,26 +1,46 @@
 :root {
-  --color-text: #222;
-  --color-muted: #595959;
-  --color-background: #fff;
-  --color-placeholder: #e6e6e6;
-  --color-light: #d6d6d6;
+  --bg: #DCEEFB;
+  --navy: #1E4E8C;
+  --navy-deep: #12355F;
+  --yellow: #FFF3B0;
+  --sky: #BFD9F2;
+  --text: #12355F;
+  --muted: #2F4B6E;
+  --border: #A9CBEA;
 
-  --border-width: 2px;
-  --border: var(--border-width) solid var(--color-text);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(18, 53, 95, 0.12);
+  --shadow-hover: 0 8px 24px rgba(18, 53, 95, 0.22);
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Times New Roman", Times, serif;
+  --font-head: "Times New Roman", Times, serif;
 
   --container-home: 1040px;
-  --container-reading: 720px;
+  --container: 1040px;
+  --reading: 720px;
+  --gutter: 32px;
   --space-side: 32px;
   --space-12: 12px;
+  --space-16: 16px;
   --space-24: 24px;
   --space-32: 32px;
   --space-48: 48px;
   --space-64: 64px;
+  --space-96: 96px;
 
-  --type-sm: 0.875rem;
-  --type-base: 1rem;
-  --type-lg: 1.25rem;
-  --type-xl: 2rem;
+  --type-sm: 13px;
+  --type-base: 19px;
+  --type-lg: 21px;
+  --type-xl: 28px;
+  --type-h1: 46px;
+  --type-h1-post: 48px;
+  --type-mobile-h1: 34px;
+  --line-height: 1.6;
+  --line-height-post: 1.7;
+  --border-width: 2px;
+  --nav-height: 72px;
+  --profile-home: 140px;
+  --profile-about: 160px;
 }

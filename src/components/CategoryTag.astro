@@ -1,0 +1,64 @@
+---
+interface Props { //separated
+  category: 'Project' | 'Research' | 'Learning';
+  variant?: 'card' | 'page';
+}
+
+const { category, variant = 'card' } = Astro.props;
+const categoryClass = category.toLowerCase();
+---
+
+<span class:list={['category-tag', `category-${categoryClass}`, `category-${variant}`]}>
+  {category}
+</span>
+
+<style>
+  .category-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    width: fit-content;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .category-card.category-project {
+    background: var(--yellow);
+    color: var(--navy-deep);
+  }
+
+  .category-card.category-research {
+    border-color: var(--yellow);
+    background: transparent;
+    color: var(--yellow);
+  }
+
+  .category-card.category-learning {
+    background: var(--sky);
+    color: var(--navy-deep);
+  }
+
+  .category-page.category-project {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--yellow);
+  }
+
+  .category-page.category-research {
+    border-color: var(--navy);
+    background: transparent;
+    color: var(--navy);
+  }
+
+  .category-page.category-learning {
+    border-color: transparent;
+    background: var(--yellow);
+    color: var(--navy-deep);
+  }
+</style>
