@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FeaturedPost from '../components/FeaturedPost.astro';
 import PostCard from '../components/PostCard.astro';
-import profile from '../assets/profile.svg';
+import profile from '../assets/SANY0070.jpeg';
 import { SITE } from '../site';
 import { getFeaturedPost, getRecentPosts } from '../lib/posts';
 
@@ -16,7 +16,7 @@ const recentPosts = getRecentPosts(posts);
 <BaseLayout title={`${SITE.name} — Home`} description={SITE.description}>
   <div class="home-container">
     <section class="intro" aria-labelledby="home-title">
-      <Image class="profile" src={profile} alt="Portrait placeholder" width={140} height={140} />
+      <Image class="profile" src={profile} alt="Jessie Li" width={140} height={140} />
       <div class="intro-copy">
         <h1 id="home-title">Hi, I'm Jessie. I build small projects and write down what I learn along the way.</h1>
         <p>This is my notebook: project write-ups, research notes, and the occasional "what I learned this week."</p>

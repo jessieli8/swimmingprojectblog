@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import profile from '../assets/profile.svg';
+import profile from '../assets/SANY0070.jpeg';
 import { SITE } from '../site';
 ---
 
 <BaseLayout title={`About — ${SITE.name}`} description={`Learn more about ${SITE.name} and this blog.`}>
   <article class="reading">
-    <Image class="profile" src={profile} alt="Portrait placeholder" width={160} height={160} />
+    <Image class="profile" src={profile} alt="Jessie Li" width={160} height={160} />
     <h1>Hi, I'm Jessie.</h1>
     <div class="prose">
       <p>[A short story about what you're curious about and what you're working on right now.]</p>
