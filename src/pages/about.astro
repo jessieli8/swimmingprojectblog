@@ -7,7 +7,15 @@ import { SITE } from '../site';
 
 <BaseLayout title={`About — ${SITE.name}`} description={`Learn more about ${SITE.name} and this blog.`}>
   <article class="reading">
-    <Image class="profile" src={profile} alt="Jessie Li" width={160} height={160} />
+    <Image
+      class="profile"
+      src={profile}
+      alt="Jessie Li"
+      width={160}
+      height={160}
+      widths={[320, 640]}
+      quality={90}
+    />
     <h1>Hi, I'm Jessie.</h1>
     <div class="prose">
       <p>[A short story about what you're curious about and what you're working on right now.]</p>
@@ -33,6 +41,8 @@ import { SITE } from '../site';
     width: var(--profile-about);
     height: var(--profile-about);
     border-radius: 50%;
+    object-fit: cover;
+    object-position: 55% 50%;
   }
 
   h1 {
